@@ -1,0 +1,311 @@
+<!-- =========================
+     FILE: index.html
+     Simple Minimal Video Editing Portfolio
+     ========================= -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Video Editor Portfolio</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, Helvetica, sans-serif;
+    }
+
+    body{
+      background:#07111f;
+      color:white;
+      overflow-x:hidden;
+    }
+
+    /* BLUEPRINT BACKGROUND */
+    body::before{
+      content:"";
+      position:fixed;
+      width:100%;
+      height:100%;
+      background:
+        linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+      background-size:50px 50px;
+      z-index:-2;
+    }
+
+    body::after{
+      content:"";
+      position:fixed;
+      width:100%;
+      height:100%;
+      background:radial-gradient(circle at top, rgba(0,140,255,0.15), transparent 50%);
+      z-index:-1;
+    }
+
+    .container{
+      width:90%;
+      max-width:1200px;
+      margin:auto;
+    }
+
+    /* HERO */
+    .hero{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      padding:40px 0;
+    }
+
+    .hero-content h1{
+      font-size:70px;
+      font-weight:700;
+      line-height:1;
+      margin-bottom:20px;
+    }
+
+    .hero-content p{
+      color:#9fb6d1;
+      max-width:600px;
+      margin:auto;
+      line-height:1.7;
+      font-size:18px;
+    }
+
+    .hero-content span{
+      color:#4da3ff;
+    }
+
+    /* WORK SECTION */
+    .work{
+      padding:80px 0;
+    }
+
+    .section-title{
+      font-size:40px;
+      margin-bottom:40px;
+    }
+
+    .video-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:25px;
+    }
+
+    .video-card{
+      background:rgba(255,255,255,0.03);
+      border:1px solid rgba(255,255,255,0.08);
+      border-radius:20px;
+      overflow:hidden;
+      backdrop-filter:blur(10px);
+      transition:0.3s;
+    }
+
+    .video-card:hover{
+      transform:translateY(-5px);
+      border-color:#4da3ff;
+    }
+
+    video{
+      width:100%;
+      display:block;
+    }
+
+    .video-info{
+      padding:20px;
+    }
+
+    .video-info h3{
+      margin-bottom:10px;
+      font-size:20px;
+    }
+
+    .video-info p{
+      color:#9fb6d1;
+      font-size:14px;
+      line-height:1.6;
+    }
+
+    /* CONTACT */
+    .contact{
+      padding:100px 0;
+      text-align:center;
+    }
+
+    .contact h2{
+      font-size:40px;
+      margin-bottom:20px;
+    }
+
+    .contact p{
+      color:#9fb6d1;
+      margin-bottom:20px;
+    }
+
+    .mail-btn{
+      display:inline-block;
+      padding:15px 30px;
+      border-radius:50px;
+      text-decoration:none;
+      color:white;
+      border:1px solid #4da3ff;
+      transition:0.3s;
+    }
+
+    .mail-btn:hover{
+      background:#4da3ff;
+      color:#07111f;
+    }
+
+    /* FOOTER */
+    footer{
+      text-align:center;
+      padding:30px;
+      color:#6f89a5;
+      border-top:1px solid rgba(255,255,255,0.08);
+    }
+
+    /* MOBILE */
+    @media(max-width:768px){
+
+      .hero-content h1{
+        font-size:45px;
+      }
+
+      .section-title{
+        font-size:30px;
+      }
+
+      .contact h2{
+        font-size:30px;
+      }
+
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <h1>Video <span>Editor</span></h1>
+
+        <p>
+          I create clean, cinematic and engaging edits for brands,
+          creators and businesses.
+        </p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- WORK -->
+  <section class="work">
+    <div class="container">
+
+      <h2 class="section-title">Work</h2>
+
+      <div class="video-grid">
+
+        <!-- VIDEO 1 -->
+        <div class="video-card">
+          <video controls>
+            <source src="videos/final of brandmp4.mp4" type="video/mp4">
+          </video>
+
+          <div class="video-info">
+            <h3>Commercial Edit</h3>
+            <p>Clean and modern product commercial editing.</p>
+          </div>
+        </div>
+
+        <!-- VIDEO 2 -->
+        <div class="video-card">
+          <video controls>
+            <source src="videos/final podcast.mp4" type="video/mp4">
+          </video>
+
+          <div class="video-info">
+            <h3>Short Form Content</h3>
+            <p>Fast paced reels and social media edits.</p>
+          </div>
+        </div>
+
+        <!-- VIDEO 3 -->
+        <div class="video-card">
+          <video controls>
+            <source src="videos/video3.mp4" type="video/mp4">
+          </video>
+
+          <div class="video-info">
+            <h3>Cinematic Edit</h3>
+            <p>Storytelling with smooth transitions and sound design.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- CONTACT -->
+  <section class="contact">
+    <div class="container">
+
+      <h2>Let's Work Together</h2>
+
+      <p>
+        Available for freelance video editing projects.
+      </p>
+
+      <!-- CHANGE YOUR EMAIL -->
+      <a href="mailto:yourmail@gmail.com" class="mail-btn">
+        yourmail@gmail.com
+      </a>
+
+    </div>
+  </section>
+
+
+  <!-- FOOTER -->
+  <footer>
+    © 2026 Video Editor Portfolio
+  </footer>
+
+
+  <script>
+    // SMALL SMOOTH APPEAR EFFECT
+
+    const cards = document.querySelectorAll(".video-card");
+
+    window.addEventListener("scroll", () => {
+
+      cards.forEach(card => {
+
+        const top = card.getBoundingClientRect().top;
+
+        if(top < window.innerHeight - 100){
+          card.style.opacity = "1";
+          card.style.transform = "translateY(0)";
+        }
+
+      });
+
+    });
+
+    cards.forEach(card => {
+      card.style.opacity = "0";
+      card.style.transform = "translateY(30px)";
+      card.style.transition = "0.6s ease";
+    });
+
+  </script>
+
+</body>
+</html>
